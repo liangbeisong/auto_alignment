@@ -1,0 +1,14 @@
+{
+  "calibrated": false,
+  "camera": {"width":640,"height":480,"fx":600,"fy":600,"cx":320,"cy":240,"marker_size":0.06,"marker_id":7},
+  "distortion": [0,0,0,0,0],
+  "hand_eye": {"t_ee_cam":[0.03,0.01,-0.03],"rpy_ee_cam":[0,0,0],"t_tag_dock":[0.02,-0.01,0],"rpy_tag_dock":[0,0,0]},
+  "hover_m":0.16,
+  "max_speed":0.10,
+  "max_omega":0.7,
+  "max_accel":0.35,
+  "max_alpha":2.5,
+  "filter_s":0.25,
+  "max_gap_s":0.10,
+  "descent_s":3.5
+}

@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<mujoco model="so101_qr_auto_align_scene">
+  <include file="so101_arm.xml"/>
+
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>
+
+  <visual>
+    <headlight diffuse="0.55 0.55 0.55" ambient="0.45 0.45 0.45" specular="0 0 0"/>
+    <rgba haze="0.12 0.16 0.22 1"/>
+    <global azimuth="135" elevation="-28" offwidth="640" offheight="480"/>
+    <map znear="0.004"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.22 0.28 0.36" rgb2="0.08 0.10 0.14" width="512" height="512"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.20 0.23 0.27" rgb2="0.16 0.18 0.22" markrgb="0.45 0.50 0.55" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="6 6" reflectance="0.05" specular="0"/>
+
+    <texture type="2d" name="qr_tex" file="textures/aruco_id7.png"/>
+    <material name="qr_material" texture="qr_tex" texuniform="false" specular="0" shininess="0" reflectance="0"/>
+    <material name="launcher_material" rgba="0.22 0.25 0.30 1" specular="0.05" shininess="0.1"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0.2 0.0 1.2" dir="0 0 -1" directional="true" diffuse="0.75 0.75 0.75" specular="0 0 0" castshadow="false"/>
+    <geom name="floor" size="1.5 1.5 0.05" pos="0 0 0" type="plane" material="groundplane"/>
+
+    <!-- External 3rd-person overview camera for headless GIF/video rendering -->
+    <camera name="overview_cam" pos="0.64 -0.50 0.54" xyaxes="0.693 0.721 0 -0.329 0.317 0.890" fovy="46"/>
+
+    <!-- Freely movable QR / ArUco launcher target (drag via Ctrl+Right/Left in MuJoCo viewer or keyboard) -->
+    <body name="qr_target" mocap="true" pos="0.22 0.03 0.010" quat="1 0 0 0">
+      <geom name="launcher_block" type="box" size="0.045 0.045 0.010" pos="0 0 0" material="launcher_material" contype="0" conaffinity="0"/>
+      <geom name="qr_plate" type="box" size="0.028 0.028 0.0005" pos="0 0 0.0103" material="qr_material" contype="0" conaffinity="0"/>
+      <site name="qr_center" group="3" pos="0 0 0.0108" size="0.002" rgba="1 0.5 0 0"/>
+    </body>
+  </worldbody>
+</mujoco>
